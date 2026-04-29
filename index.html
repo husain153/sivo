@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIVO X300 Ultra | Beyond Limits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d070;
+      --bg: #060608;
+      --surface: #0d0d12;
+      --text: #e8e4d8;
+      --muted: #8a8570;
+      --accent: #1a1a26;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 60px;
+      background: linear-gradient(to bottom, rgba(6,6,8,.95), transparent);
+      backdrop-filter: blur(4px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: .12em;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: .82rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+      padding: 10px 28px; border: 1px solid var(--gold);
+      background: transparent; color: var(--gold);
+      cursor: pointer; transition: all .3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: #000; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      text-align: center; padding: 100px 20px 60px;
+    }
+
+    /* animated background orbs */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: .18;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 500px; height: 500px; background: #c9a84c; top: -100px; left: -150px; animation-delay: 0s; }
+    .orb2 { width: 400px; height: 400px; background: #6a3fa8; bottom: -80px; right: -100px; animation-delay: -4s; }
+    .orb3 { width: 300px; height: 300px; background: #c9a84c; top: 40%; left: 50%; transform: translate(-50%,-50%); animation-delay: -2s; }
+    @keyframes drift { from { transform: translate(0,0); } to { transform: translate(40px, 30px); } }
+    .orb3 { animation: drift2 8s ease-in-out infinite alternate; }
+    @keyframes drift2 { from { transform: translate(-50%,-50%); } to { transform: translate(calc(-50% + 30px), calc(-50% + 20px)); } }
+
+    /* grain overlay */
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      opacity: .4; pointer-events: none; z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: .72rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+      opacity: 0; animation: fadeUp .8s .2s forwards;
+      position: relative; z-index: 2;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 12vw, 10rem);
+      line-height: .92; letter-spacing: .04em;
+      background: linear-gradient(160deg, #fff 30%, var(--gold-light) 70%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      opacity: 0; animation: fadeUp .8s .4s forwards;
+      position: relative; z-index: 2;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 300; color: var(--muted);
+      margin-top: 18px; letter-spacing: .06em;
+      opacity: 0; animation: fadeUp .8s .6s forwards;
+      position: relative; z-index: 2;
+    }
+
+    /* phone mock */
+    .phone-wrap {
+      position: relative; z-index: 2; margin: 48px auto 0;
+      opacity: 0; animation: floatIn 1s .8s forwards;
+      width: min(300px, 70vw);
+    }
+    @keyframes floatIn { from { opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }
+    .phone {
+      width: 100%; aspect-ratio: 9/19.5;
+      background: linear-gradient(160deg, #1c1c28 0%, #0a0a10 60%, #1a1420 100%);
+      border-radius: 44px;
+      border: 1px solid rgba(201,168,76,.25);
+      box-shadow: 0 0 60px rgba(201,168,76,.12), 0 40px 100px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      animation: phoneFloat 4s ease-in-out infinite;
+    }
+    @keyframes phoneFloat { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-12px); } }
+    .phone-screen-glow {
+      position: absolute; width: 70%; height: 50%;
+      background: radial-gradient(ellipse, rgba(201,168,76,.15), transparent 70%);
+      top: 20%;
+    }
+    .phone-camera {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: radial-gradient(circle, #1a1a20, #0a0a0f);
+      border: 2px solid rgba(201,168,76,.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(201,168,76,.2);
+      margin-bottom: 12px;
+    }
+    .phone-camera-inner {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #3a3a50, #080810);
+      border: 1px solid rgba(201,168,76,.4);
+    }
+    .phone-logo-on-screen {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: .2em;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-top: 8px;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      margin-top: 40px; position: relative; z-index: 2;
+      opacity: 0; animation: fadeUp .8s 1.2s forwards;
+    }
+    .btn-primary {
+      padding: 14px 40px; background: var(--gold); color: #000;
+      font-size: .85rem; letter-spacing: .15em; text-transform: uppercase;
+      font-weight: 600; border: none; cursor: pointer; transition: all .3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,.3); }
+    .btn-secondary {
+      padding: 14px 40px; background: transparent; color: var(--text);
+      font-size: .85rem; letter-spacing: .15em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.2); cursor: pointer; transition: all .3s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+      z-index: 2; opacity: 0; animation: fadeUp .8s 1.6s forwards;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollAnim 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollAnim { 0%,100%{ transform: scaleY(1); opacity:1; } 50%{ transform: scaleY(.5); opacity:.4; } }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 60px; }
+    .section-label {
+      font-size: .7rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 1; letter-spacing: .04em;
+      background: linear-gradient(135deg, #fff, #bbb);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-body {
+      font-size: 1rem; font-weight: 300; color: var(--muted);
+      line-height: 1.8; max-width: 520px; margin-top: 20px;
+    }
+
+    /* ── SPECS BAND ── */
+    .specs-band {
+      background: var(--accent);
+      border-top: 1px solid rgba(201,168,76,.1);
+      border-bottom: 1px solid rgba(201,168,76,.1);
+      padding: 48px 60px;
+      display: flex; flex-wrap: wrap; gap: 0;
+      overflow: hidden;
+    }
+    .spec-item {
+      flex: 1 1 200px; padding: 28px 40px;
+      border-right: 1px solid rgba(255,255,255,.06);
+      transition: background .3s;
+    }
+    .spec-item:last-child { border-right: none; }
+    .spec-item:hover { background: rgba(201,168,76,.04); }
+    .spec-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 3.4rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .spec-unit { font-size: .9rem; color: var(--muted); letter-spacing: .08em; }
+    .spec-label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+    /* ── CAMERA SECTION ── */
+    .camera-section {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      max-width: 1200px; margin: 0 auto; padding: 120px 60px;
+    }
+    .camera-visual {
+      position: relative; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .camera-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.15);
+      animation: spin 20s linear infinite;
+    }
+    .camera-ring:nth-child(1) { width: 90%; height: 90%; }
+    .camera-ring:nth-child(2) { width: 70%; height: 70%; animation-direction: reverse; animation-duration: 14s; border-color: rgba(201,168,76,.1); }
+    .camera-ring:nth-child(3) { width: 50%; height: 50%; animation-duration: 9s; border-color: rgba(201,168,76,.2); }
+    @keyframes spin { from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
+    .camera-core {
+      width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2a2a38, #06060a);
+      border: 2px solid rgba(201,168,76,.4);
+      box-shadow: 0 0 40px rgba(201,168,76,.15), inset 0 0 30px rgba(0,0,0,.6);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .camera-lens {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #3a3a60, #020206);
+      border: 1px solid rgba(201,168,76,.5);
+      box-shadow: 0 0 15px rgba(100,80,200,.3);
+    }
+    .camera-dots {
+      position: absolute; inset: 0;
+    }
+    .dot {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--gold); opacity: .6;
+    }
+    .dot:nth-child(1) { top: 8%; left: 50%; }
+    .dot:nth-child(2) { top: 50%; right: 6%; }
+    .dot:nth-child(3) { bottom: 8%; left: 50%; }
+    .dot:nth-child(4) { top: 50%; left: 6%; }
+
+    /* ── FEATURES GRID ── */
+    .features-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .feature-card {
+      background: var(--surface); padding: 48px 40px;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,.4), transparent);
+    }
+    .feature-card:hover { background: #10101a; }
+    .feature-icon {
+      width: 52px; height: 52px; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-icon svg { width: 100%; height: 100%; }
+    .feature-name {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem;
+      letter-spacing: .06em; color: #fff; margin-bottom: 10px;
+    }
+    .feature-desc { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── COLORS SECTION ── */
+    .colors-section { text-align: center; padding: 100px 60px; }
+    .color-swatches {
+      display: flex; justify-content: center; gap: 24px; margin-top: 56px; flex-wrap: wrap;
+    }
+    .swatch-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: pointer; }
+    .swatch {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.1);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .swatch-wrap:hover .swatch { transform: scale(1.15); }
+    .swatch-name { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .swatch-active .swatch { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,168,76,.4); }
+
+    /* ── PREORDER BAND ── */
+    .preorder-band {
+      background: linear-gradient(135deg, #0e0e18, #1a140a);
+      border-top: 1px solid rgba(201,168,76,.15);
+      border-bottom: 1px solid rgba(201,168,76,.15);
+      padding: 80px 60px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px;
+    }
+    .preorder-text .big {
+      font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem);
+      background: linear-gradient(135deg, #fff, var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .preorder-text .date { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-top: 10px; }
+    .countdown {
+      display: flex; gap: 24px;
+    }
+    .count-block { text-align: center; }
+    .count-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem;
+      color: #fff; line-height: 1;
+      background: var(--surface); padding: 10px 20px;
+      border: 1px solid rgba(201,168,76,.2);
+    }
+    .count-label { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #020204;
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding: 48px 60px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: .15em;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer-links a { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-copy { font-size: .72rem; color: #3a3a40; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      .camera-section { grid-template-columns: 1fr; padding: 70px 24px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .specs-band { padding: 32px 24px; }
+      .preorder-band { padding: 60px 24px; }
+      footer { padding: 36px 24px; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SIVO</div>
+  <ul class="nav-links">
+    <li><a href="#camera">Camera</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#preorder">Pre-Order</a></li>
+  </ul>
+  <button class="nav-cta">Register Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <p class="hero-eyebrow">Introducing the New Flagship</p>
+  <h1 class="hero-title">SIVO<br>X300 Ultra</h1>
+  <p class="hero-sub">The Camera That Sees What Others Miss</p>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen-glow"></div>
+      <div class="phone-camera">
+        <div class="phone-camera-inner"></div>
+      </div>
+      <div class="phone-logo-on-screen">SIVO</div>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <button class="btn-primary">Pre-Order Now</button>
+    <button class="btn-secondary">Watch Film</button>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- SPECS BAND -->
+<div class="specs-band">
+  <div class="spec-item">
+    <div class="spec-num">300<span class="spec-unit">MP</span></div>
+    <div class="spec-label">Main Camera</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-num">6.78<span class="spec-unit">"</span></div>
+    <div class="spec-label">AMOLED Display</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-num">5500<span class="spec-unit">mAh</span></div>
+    <div class="spec-label">Battery</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-num">120<span class="spec-unit">W</span></div>
+    <div class="spec-label">FlashCharge</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-num">16<span class="spec-unit">GB</span></div>
+    <div class="spec-label">LPDDR5X RAM</div>
+  </div>
+</div>
+
+<!-- CAMERA SECTION -->
+<div id="camera">
+  <div class="camera-section">
+    <div class="camera-visual">
+      <div class="camera-ring"></div>
+      <div class="camera-ring"></div>
+      <div class="camera-ring"></div>
+      <div class="camera-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="camera-core">
+        <div class="camera-lens"></div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Photography</p>
+      <h2 class="section-title">See<br>The Future</h2>
+      <p class="section-body">The SIVO X300 Ultra features a 300MP periscope lens co-engineered with Zeiss optics. Capture every breath of life — from golden-hour portraits to deep-night cityscapes — with unprecedented clarity and zero compromise.</p>
+      <div style="margin-top:36px; display:flex; gap:40px;">
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; background: linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">10×</div>
+          <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Optical Zoom</div>
+        </div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; background: linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">f/1.6</div>
+          <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Aperture</div>
+        </div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; background: linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">4K</div>
+          <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:4px;">120fps Video</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES GRID -->
+<section id="features" style="padding: 80px 60px; background: var(--surface);">
+  <div style="text-align:center; margin-bottom:60px;">
+    <p class="section-label">Capabilities</p>
+    <h2 class="section-title">Built Without<br>Compromise</h2>
+  </div>
+  <div class="features-grid" style="max-width:1100px; margin:0 auto;">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="20" stroke="#c9a84c" stroke-width="1.5"/><circle cx="26" cy="26" r="10" stroke="#c9a84c" stroke-width="1" opacity=".5"/><circle cx="26" cy="26" r="4" fill="#c9a84c"/></svg>
+      </div>
+      <div class="feature-name">ZEISS Optics</div>
+      <div class="feature-desc">Professional-grade lens coatings eliminate flare, ghosting, and chromatic aberration for true-to-life colour rendition.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 52 52" fill="none"><path d="M8 44L26 8L44 44H8Z" stroke="#c9a84c" stroke-width="1.5"/><path d="M17 33H35" stroke="#c9a84c" stroke-width="1" opacity=".5"/></svg>
+      </div>
+      <div class="feature-name">Dimensity 9400</div>
+      <div class="feature-desc">MediaTek's latest 3nm chipset powers AI features, real-time computational photography, and buttery 144Hz gameplay.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 52 52" fill="none"><rect x="14" y="8" width="24" height="36" rx="5" stroke="#c9a84c" stroke-width="1.5"/><path d="M20 36H32" stroke="#c9a84c" opacity=".5"/><rect x="22" y="12" width="8" height="14" rx="2" fill="#c9a84c" opacity=".2" stroke="#c9a84c" stroke-width="1"/></svg>
+      </div>
+      <div class="feature-name">120W FlashCharge</div>
+      <div class="feature-desc">From 0 to 50% in under 12 minutes. SIVO's smart temperature management keeps your battery healthy for years.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 52 52" fill="none"><path d="M26 10C17.2 10 10 17.2 10 26s7.2 16 16 16 16-7.2 16-16-7.2-16-16-16Z" stroke="#c9a84c" stroke-width="1.5"/><path d="M26 18v8l6 4" stroke="#c9a84c" stroke-width="1.5" opacity=".7"/></svg>
+      </div>
+      <div class="feature-name">All-Night Battery</div>
+      <div class="feature-desc">A massive 5500mAh graphene-silicon battery with adaptive power AI gives you two full days on a single charge.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 52 52" fill="none"><rect x="8" y="16" width="36" height="24" rx="3" stroke="#c9a84c" stroke-width="1.5"/><path d="M20 16V12M32 16V12" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/><circle cx="26" cy="28" r="5" stroke="#c9a84c" stroke-width="1"/></svg>
+      </div>
+      <div class="feature-name">AMOLED Pro</div>
+      <div class="feature-desc">6.78" 2K+ display with 144Hz, 3000-nit peak brightness, and Corning Gorilla Glass Victus 3 protection.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 52 52" fill="none"><path d="M26 10L10 20V32L26 42L42 32V20L26 10Z" stroke="#c9a84c" stroke-width="1.5"/><path d="M26 10V42M10 20L42 32M42 20L10 32" stroke="#c9a84c" stroke-width="1" opacity=".3"/></svg>
+      </div>
+      <div class="feature-name">OriginOS 5</div>
+      <div class="feature-desc">A next-generation AI-native operating system that learns your patterns and adapts to how you live and work.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS SECTION -->
+<section id="design" class="colors-section">
+  <p class="section-label">Colorways</p>
+  <h2 class="section-title">Wear Your Signature</h2>
+  <p class="section-body" style="margin: 16px auto 0; text-align:center;">Aerospace-grade titanium frame with nanocrystal glass back. Precision-crafted in four exclusive finishes.</p>
+  <div class="color-swatches">
+    <div class="swatch-wrap swatch-active">
+      <div class="swatch" style="background: radial-gradient(circle at 35% 35%, #2a2420, #080604);"></div>
+      <span class="swatch-name">Titanium Black</span>
+    </div>
+    <div class="swatch-wrap">
+      <div class="swatch" style="background: radial-gradient(circle at 35% 35%, #d4c4a0, #a08858);"></div>
+      <span class="swatch-name">Desert Gold</span>
+    </div>
+    <div class="swatch-wrap">
+      <div class="swatch" style="background: radial-gradient(circle at 35% 35%, #c8d4e0, #8090a8);"></div>
+      <span class="swatch-name">Arctic Silver</span>
+    </div>
+    <div class="swatch-wrap">
+      <div class="swatch" style="background: radial-gradient(circle at 35% 35%, #1a2030, #08101e);"></div>
+      <span class="swatch-name">Deep Cosmos</span>
+    </div>
+  </div>
+</section>
+
+<!-- PREORDER BAND -->
+<div id="preorder" class="preorder-band">
+  <div class="preorder-text">
+    <div class="big">Reserve Yours<br>Today</div>
+    <div class="date">Launches · June 15, 2025</div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:24px; align-items:flex-end;">
+    <div class="countdown" id="countdown">
+      <div class="count-block"><div class="count-num" id="days">00</div><div class="count-label">Days</div></div>
+      <div class="count-block"><div class="count-num" id="hrs">00</div><div class="count-label">Hours</div></div>
+      <div class="count-block"><div class="count-num" id="mins">00</div><div class="count-label">Minutes</div></div>
+      <div class="count-block"><div class="count-num" id="secs">00</div><div class="count-label">Seconds</div></div>
+    </div>
+    <button class="btn-primary" style="font-size:.9rem; padding:16px 52px;">Pre-Order ₹89,999</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SIVO</div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Support</a>
+    <a href="#">Store Locator</a>
+    <a href="#">Press</a>
+    <a href="#">Careers</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="footer-copy">© 2025 SIVO Technologies. All rights reserved.</div>
+</footer>
+
+<script>
+  // Countdown to June 15, 2025
+  const target = new Date('2025-06-15T00:00:00').getTime();
+  function tick() {
+    const now = Date.now();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '00';
+      document.getElementById('hrs').textContent  = '00';
+      document.getElementById('mins').textContent = '00';
+      document.getElementById('secs').textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hrs').textContent  = String(h).padStart(2,'0');
+    document.getElementById('mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('secs').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Color swatch selector
+  document.querySelectorAll('.swatch-wrap').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.swatch-wrap').forEach(s => s.classList.remove('swatch-active'));
+      sw.classList.add('swatch-active');
+    });
+  });
+
+  // Subtle scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .spec-item, .camera-section > div').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .7s ease, transform .7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
